@@ -11,7 +11,6 @@ import messageRoutes from "./routes/message.routes";
 import { initSocket } from "./sockets/socket";
 import { globalLimiter } from "./middleware/rateLimiters";
 import helmet from "helmet";
-import mongoSanitize from "express-mongo-sanitize";
 import { errorHandler } from "./middleware/errorHandler";
 
 dotenv.config();
@@ -25,9 +24,9 @@ app.use(cors({
     credentials: true,
 }));
 app.use(express.json({ limit: "10kb" }));
-app.use(mongoSanitize());
 app.use(errorHandler);
 app.use(globalLimiter);
+app.use(helmet());
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/auth", authRoutes);
 app.use("/groups", groupRoutes);
